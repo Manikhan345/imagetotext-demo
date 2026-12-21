@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Extract text from images online for free. Upload an image and convert it into editable text using browser-based OCR.">
+  <title>Free Image to Text Converter | ImageToText Studio</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <main class="app-shell">
+
+    <header class="hero">
+      <div class="brand">IMAGE<span> TO TEXT</span> STUDIO</div>
+      <div class="hero-tag">FREE ONLINE OCR TOOL</div>
+      <h1>Turn Images Into <span>Editable Text.</span></h1>
+      <p>Extract text from images in seconds. Upload, recognize, copy and download your text with ease.</p>
+    </header>
+
+    <section class="editor-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="step">STEP 01</span>
+          <h2>Upload your image</h2>
+        </div>
+        <span class="private-tag">🔒 Browser Processing</span>
+      </div>
+
+      <div id="dropArea" class="upload-area">
+        <div class="upload-icon">↑</div>
+        <h3>Drop your image here</h3>
+        <p>or select an image from your device</p>
+        <label for="imageFile" class="upload-button">Choose Image</label>
+        <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/bmp">
+        <small>Supports JPG, PNG, WEBP and BMP</small>
+      </div>
+
+      <div id="preview" class="preview-box" hidden>
+        <div class="preview-heading">
+          <strong>Selected image</strong>
+          <button type="button" id="removeImage" class="remove-button">Remove</button>
+        </div>
+        <img id="previewImage" alt="Selected image preview">
+        <p id="imageInfo"></p>
+      </div>
+
+      <div class="language-info">
+        <span>🌐</span>
+        <div>
+          <strong>Recognition language</strong>
+          <p>English</p>
+        </div>
+      </div>
+
+      <button id="extractButton" class="extract-button" type="button" disabled>
+        Extract Text <span>→</span>
+      </button>
+
+      <div id="progressSection" class="progress-section" hidden>
+        <div class="progress-heading">
+          <strong id="progressStatus">Preparing OCR...</strong>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <p>Please keep this page open while your image is being processed.</p>
+      </div>
+
+      <section id="result" class="result-section" hidden>
+        <div class="result-heading">
+          <div>
+            <span class="step">STEP 02</span>
+            <h2>Your extracted text</h2>
+          </div>
+          <span class="success-tag">✓ Complete</span>
+        </div>
+
+        <textarea id="extractedText" placeholder="Your extracted text will appear here..."></textarea>
+
+        <div class="result-actions">
+          <button type="button" id="copyButton" class="copy-button">Copy Text</button>
+          <button type="button" id="downloadButton" class="download-button">Download TXT ↓</button>
+        </div>
+
+        <p id="resultInfo" class="result-info"></p>
+      </section>
+
+    </section>
+
+    <footer>
+  Built with <a href="https://serpmason.com/" target="_blank" rel="noopener noreferrer">SERPMason</a>.
+  Try more free <a href="https://imagetotext.studio/" target="_blank" rel="noopener noreferrer">Image to Text Tools</a>.
+</footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="./script.js"></script>
+
+</body>
+</html>
