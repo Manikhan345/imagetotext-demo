@@ -1,2 +1,2 @@
 # imagetotext-demo
-Free online image resizer demo
+Free online image to text demo
